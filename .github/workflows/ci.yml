@@ -7,7 +7,7 @@ on:
     branches: [main, develop]
 
 env:
-  NODE_VERSION: '18'
+  NODE_VERSION: '22'
   NPM_VERSION: '9'
 
 jobs:
@@ -127,7 +127,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: [lint-and-type-check, test, build-and-performance, security]
     if: github.ref == 'refs/heads/develop'
-    environment: staging
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -154,7 +153,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: [lint-and-type-check, test, build-and-performance, security]
     if: github.ref == 'refs/heads/main'
-    environment: production
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
